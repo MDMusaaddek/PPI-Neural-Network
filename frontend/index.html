@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PPI Predictor | Protein Interaction Analysis</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🧬</span>
+            <div>
+                <h2>PPI Predictor</h2>
+                <p>Deep Learning Research Platform</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Model API
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">AI POWERED BIOINFORMATICS</span>
+
+            <h1>Protein-Protein<br>
+                <span>Interaction Prediction</span>
+            </h1>
+
+            <p>
+                Analyze two protein amino acid sequences using
+                our trained Deep Learning model.
+            </p>
+        </section>
+
+
+        <section class="input-section">
+
+            <div class="section-heading">
+                <h2>Enter Protein Sequences</h2>
+                <p>Provide two amino acid sequences to begin analysis.</p>
+            </div>
+
+
+            <div class="sequence-grid">
+
+                <div class="sequence-card">
+                    <label for="sequence1">
+                        Protein Sequence 1
+                    </label>
+
+                    <textarea
+                        id="sequence1"
+                        placeholder="Paste your first protein sequence here..."
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <span id="count1">0 amino acids</span>
+                        <button type="button" onclick="clearSequence(1)">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="sequence-card">
+                    <label for="sequence2">
+                        Protein Sequence 2
+                    </label>
+
+                    <textarea
+                        id="sequence2"
+                        placeholder="Paste your second protein sequence here..."
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <span id="count2">0 amino acids</span>
+                        <button type="button" onclick="clearSequence(2)">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <button id="predictButton" class="predict-button">
+                <span>Analyze Protein Interaction</span>
+                <span>→</span>
+            </button>
+
+            <p class="input-note">
+                Supports amino acid sequences and FASTA headers.
+            </p>
+
+        </section>
+
+
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="section-heading">
+                <span class="eyebrow">ANALYSIS COMPLETE</span>
+                <h2>Prediction Result</h2>
+            </div>
+
+            <div class="result-card">
+
+                <div id="resultIcon" class="result-icon">🧬</div>
+
+                <h2 id="resultTitle">Prediction Result</h2>
+
+                <p id="resultDescription"></p>
+
+                <div class="score-container">
+                    <div class="score-heading">
+                        <span>Model Score</span>
+                        <strong id="modelScore">0.00</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="scoreBar" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div>
+                        <span>Predicted Class</span>
+                        <strong id="predictedClass">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Threshold</span>
+                        <strong id="threshold">0.50</strong>
+                    </div>
+                </div>
+
+                <p class="disclaimer">
+                    Model prediction is computational evidence,
+                    not experimental confirmation of biological interaction.
+                    Label mapping must be verified against the training dataset.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>
+                PPI Predictor | Deep Learning Based Bioinformatics
+            </p>
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
